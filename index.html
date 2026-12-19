@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="color-scheme" content="dark">
-<title>微表情工作台 · 角色头雕 V3</title>
+<title>微表情工作台 · 角色头雕 V4</title>
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#111719">
-<meta name="description" content="观察精灵角色的目光、眨眼与浅笑。自由旋转三维头雕，慢放查看七组细微动作。">
-<meta property="og:title" content="微表情工作台 · 角色头雕 V3">
+<meta name="description" content="旋转精灵头雕，从仰视角度对照鼻翼和颧部，慢放查看七组细微动作。">
+<meta property="og:title" content="微表情工作台 · 角色头雕 V4">
 <meta property="og:description" content="360° 观察角色头部，拖动时间轴查看眼睑、脸颊与唇角的细微联动。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://monsterczs.github.io/elf-portrait-v3/assets/portrait-a92c6f3822.jpg">
+<meta property="og:image" content="https://monsterczs.github.io/elf-portrait-v3/assets/portrait-bdff4c7e50.jpg">
 <meta property="og:url" content="https://monsterczs.github.io/elf-portrait-v3/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/portrait-a92c6f3822.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/portrait-bdff4c7e50.jpg" as="image" fetchpriority="high">
 <style>:root{
  --paper:#111719;--drawer:#171e20;--veil:#20282b;--soft:#303a3c;--line:#30393b;--ghost:#91a0a1;--quiet:#b1bdbb;--ink:#f0f0e9;--amber:#efb986;--jade:#87d5c9;--light:#f3e5d1;
  --face:"Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
@@ -297,6 +297,54 @@ body.collapsed #toast{left:50%}
 @media(max-width:480px){#takes button{gap:5px}#takes small{font-size:10px}}
 
 
+#underAngles{left:var(--gap);bottom:calc(var(--gap) + 51px);gap:3px}
+#underAngles button{height:31px;padding:0 13px;font-size:13px}
+#underAngles:not([hidden])~#panHint{display:none}
+#lowCameras{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#lowCameras img{aspect-ratio:.80}
+@media(max-width:1160px){
+  #stage:has(#underAngles:not([hidden])) #legend{bottom:calc(var(--gap) + 103px)}
+}
+@media(max-width:630px){
+  #underAngles{bottom:calc(var(--gap) + 43px);padding:3px;gap:0}
+  #underAngles button{padding:0 9px;height:29px;font-size:12px}
+}
+@media(max-width:420px){.zoomBox #reset{display:none}.zoomBox button{padding:0 5px}}
+@media(max-width:370px){.zoomBox #zoom{display:none}.focusbar button{padding:0 6px}}
+@media(max-width:326px){.focusbar button{padding:0 4px}#underAngles button{padding:0 7px}}
+
+#pairAfter{position:absolute;inset:0;object-fit:contain;height:100%;width:100%;background:#222829}
+#split.paired #source{width:100%!important;height:100%!important}
+#revisionPairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#revisionPairs img{aspect-ratio:1472 / 778}
+.pairVersion{color:var(--amber);font:14px var(--digits)}
+
+body.comparing #stage{background:#222829}
+#split.paired #handle div{top:80%}
+@media(max-height:515px){
+  :root{--gap:9px}
+  #material{flex-direction:row;gap:1px;padding:3px}
+  #material button{height:34px;width:46px;flex-direction:column;gap:2px;font-size:10px;letter-spacing:0}
+  #material i{width:14px;height:14px}
+  #stage .stageCtrl button{width:31px;height:31px}
+  #stage .stageCtrl{gap:3px}
+  #underAngles{bottom:calc(var(--gap) + 41px);gap:0;padding:3px}
+  #underAngles button,.focusbar button,.zoomBox button{height:28px;padding:0 8px;font-size:12px}
+  .focusbar,.zoomBox{gap:0;padding:3px}
+  #stage:has(#underAngles:not([hidden])) #legend,#legend{width:169px;bottom:calc(var(--gap) + 44px);padding:8px;line-height:1.15;font-size:11px}
+}
+@media(max-height:400px){
+  .workbench{grid-template-rows:minmax(0,1fr) 76px}
+  .timeline{padding-top:7px}
+  #stage:has(#underAngles:not([hidden])) #legend,#legend{padding:6px;font-size:10px}
+  #legend .grad{margin:2px 0}
+}
+@media(max-height:515px) and (max-width:427px){
+  #material button{width:36px}
+  #stage:has(#underAngles:not([hidden])) #legend{bottom:calc(var(--gap) + 82px)}
+  .focusbar button{padding:0 5px}
+}
+
 #boot{background:radial-gradient(ellipse at 29% 40%,#242c2e,#101719 62%,#0d1315);overflow:auto;display:block;padding:max(4vh,26px) 5vw}
 #welcome{min-height:100%;margin:auto;display:grid;align-content:center;align-items:center;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6.5vw,90px);width:min(970px,100%)}
 .faceCard{position:relative;margin:0;isolation:isolate;border-radius:22px;overflow:hidden;max-height:76vh;background:#464340;aspect-ratio:4/5;width:100%}
@@ -335,12 +383,12 @@ body.collapsed #toast{left:50%}
 @media (max-width:760px){
   #boot{padding:0 0 max(18px,env(safe-area-inset-bottom,18px))}
   #welcome{width:min(100%,485px);display:block;align-content:start}
-  .faceCard{border-radius:0 0 20px 20px;aspect-ratio:auto;height:clamp(243px,calc(100svh - 410px),min(111vw,486px))}
+  .faceCard{border-radius:0 0 20px 20px;aspect-ratio:auto;height:clamp(243px,calc(100svh - 458px),min(111vw,486px))}
   .faceCard img{object-position:50% 52%}
   #visit{position:relative;padding:0 6vw}
   .visitBrand{display:none}
   #visit h2{font-size:26px;letter-spacing:.04em;margin:22px 0 8px}
-  #visit h2:after{content:"V3";font:500 13px var(--digits);color:var(--amber);border:1px solid #efb98654;border-radius:5px;padding:3px 6px;margin-left:10px;vertical-align:middle}
+  #visit h2:after{content:"V4";font:500 13px var(--digits);color:var(--amber);border:1px solid #efb98654;border-radius:5px;padding:3px 6px;margin-left:10px;vertical-align:middle}
   #visit p{font-size:14px;line-height:1.65}
   .enter{margin:16px 0 21px}.enterBtn{height:45px}
   #loadtext{font-size:12px;margin-top:8px}.quickTitle{margin-bottom:7px}
@@ -399,7 +447,7 @@ body.collapsed #toast{left:50%}
       <path d="M25 5C15-1 3 7 4 19c1 9 7 13 5 18M27 8C16 2 6 13 10 22c2 4 5 9 4 15M30 11c-9-7-19 1-15 10 3 6 5 11 4 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.55"/>
       <path d="M20 12c5-3 12-2 12 4l-.5 3.4L35 25l-3.2 1.1-.6 3c-.3 3.6-1.5 5.2-5.5 4l-3.1-1M23.5 19c2.7-1.3 3.5-.6 5 .2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
     </svg>
-    <h1>微表情工作台</h1><span class="ver">V3</span>
+    <h1>微表情工作台</h1><span class="ver">V4</span>
   </div>
   <nav>
     <button id="help" class="plain" title="操作说明" aria-label="操作说明"><i data-icon="question"></i><span>操作说明</span></button>
@@ -414,6 +462,7 @@ body.collapsed #toast{left:50%}
    <div id="stage">
      <canvas id="view" tabindex="0" aria-label="三维头雕，可拖动旋转、滚轮缩放，双击复位"></canvas>
      <div id="split" hidden>
+       <img id="pairAfter" alt="修订版" draggable="false" hidden>
        <div id="splitPhoto"><img alt="生成辅助参考" id="source" draggable="false"></div>
        <div id="handle"><div><i data-icon="split"></i></div></div>
        <div id="leftLabel">生成参考</div><div id="rightLabel">三维模型</div>
@@ -444,6 +493,14 @@ body.collapsed #toast{left:50%}
        <button data-view="face">面部</button>
        <button data-view="eye">眼周</button>
        <button data-view="mouth">唇部</button>
+       <button data-view="under" aria-expanded="false" aria-controls="underAngles" title="仰视 · U">仰视</button>
+     </div>
+     <div id="underAngles" class="tools" hidden role="group" aria-label="仰视角度">
+       <button data-view="underLeft" title="左前方仰视 32°">左斜</button>
+       <button data-view="under" title="正面仰视 28°">正仰</button>
+       <button data-view="underRight" title="右前方仰视 32°">右斜</button>
+       <button data-view="underBase" title="鼻底仰视 48°">鼻底</button>
+       <button data-view="underRim" title="鼻翼近景 · 仰视 36°">鼻翼</button>
      </div>
      <div class="zoomBox tools">
        <button id="smaller" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
@@ -477,7 +534,7 @@ body.collapsed #toast{left:50%}
    <div class="tabs" role="tablist" aria-label="侧栏内容">
      <button role="tab" data-tab="motion" aria-selected="true">动作</button>
      <button role="tab" data-tab="edit" aria-selected="false">微调</button>
-     <button role="tab" data-tab="compare" aria-selected="false">参考</button>
+     <button role="tab" data-tab="compare" aria-selected="false">对照</button>
    </div>
    <div class="body" id="motion" role="tabpanel">
      <div id="takes" role="group" aria-label="连续表演">
@@ -503,12 +560,17 @@ body.collapsed #toast{left:50%}
      <div id="sliders"></div>
    </div>
    <div class="body" id="compare" role="tabpanel" hidden>
-     <div class="panelhead"><h2>同机位对照</h2></div>
+     <div class="panelhead"><h2>仰视修订</h2><span class="pairVersion">V3　/　V4</span></div>
+     <p class="helptext">拖动分隔线比较两版头雕。两侧使用相同镜头、光位和材质。</p>
+     <div class="gallery" id="revisionPairs"></div>
+     <div class="panelhead"><h2>仰视参考</h2></div>
      <p class="helptext">选择视角，在画面上左右滑动，比较生成参考与静息头雕。</p>
+     <div class="gallery" id="lowCameras"></div>
+     <div class="panelhead"><h2>平视与侧面</h2></div>
      <div id="cameras" class="gallery"></div>
      <div class="panelhead"><h2>动作与局部参考</h2></div>
      <div class="gallery" id="detailRefs"></div>
-     <p class="helptext">这些是根据原始角色补出的生成图。角度经过拟合，局部存在差异，尤其是耳尖和下颌。</p>
+     <p class="helptext">生成参考来自原始角色。仰视机位用眼角、嘴角等标志拟合，鼻尖、下颌和耳尖的位置可能有偏差。</p>
    </div>
  </aside>
 </main>
@@ -518,6 +580,7 @@ body.collapsed #toast{left:50%}
   <button id="parameters"><i data-icon="tune"></i><span>保存可调参数<small>JSON · 表情、灯光和镜头</small></span></button>
 </section>
 <section class="popover menu" id="filmMenu" hidden>
+  <button data-file="Head_Low.mp4"><i data-icon="orbit"></i><span>仰视巡览<small>18 秒</small></span></button>
   <button data-file="Head_Glance.mp4"><i data-icon="play"></i><span>自然反应<small>9.6 秒</small></span></button>
   <button data-file="Head_Expressions.mp4"><i data-icon="play"></i><span>表情表演<small>13.6 秒</small></span></button>
   <button data-file="Micro_Study.mp4"><i data-icon="wave"></i><span>八倍慢放分解<small>35 秒</small></span></button>
@@ -530,29 +593,30 @@ body.collapsed #toast{left:50%}
 <template id="manual">
   <div class="instructions">
     <div><h3>观察动作</h3><p>拖动头部旋转，滚轮缩放。右键拖动或按住 Shift 平移，双击回正。触屏支持双指缩放、平移。</p></div>
+    <div><h3>仰视检查</h3><p>点击「仰视」或按 U 切换五个低机位。在「对照」里拖动分隔线，比对两版鼻翼和面颊，或对照生成参考与静息模型。</p></div>
     <div><h3>连续表演</h3><p>「自然反应」里，视线先移动，转头、呼吸和微笑随后跟上。「动作示范」便于逐项检查。点击任一名称可从头重播。</p></div>
     <div><h3>分段慢放</h3><p>选取动作后，头颈会保持稳定，短动作按 1/8 速度循环。点击下方的片段循环按钮可返回完整表演。</p></div>
     <div><h3>肌肉和位移</h3><p>暖色显示控制量较高的肌纤维方向。位移根据静息位置和当前顶点位置计算，排除了头颈整体动作。毫米值采用 225 毫米头高的设定比例。</p></div>
     <div><h3>微调与导出</h3><p>保留画面里的表情再调节左右强度。PNG 记录画面，GLB 烘焙姿态，JSON 保留可再次微调的参数。肌肉示意和影片级光照仅在本查看器内显示。所有计算都在本机运行。</p></div>
-    <div class="shortcuts"><kbd>空格</kbd>播放或暂停　<kbd>←</kbd><kbd>→</kbd>逐帧　<kbd>R</kbd>环绕　<kbd>F</kbd>全屏　<kbd>0</kbd>复位　<kbd>1–5</kbd>显示模式</div>
+    <div class="shortcuts"><kbd>空格</kbd>播放或暂停　<kbd>←</kbd><kbd>→</kbd>逐帧　<kbd>U</kbd>仰视　<kbd>R</kbd>环绕　<kbd>F</kbd>全屏　<kbd>0</kbd>复位　<kbd>1–5</kbd>显示模式</div>
   </div>
 </template>
 <div role="status" id="toast" hidden></div>
 <div id="boot">
   <div id="welcome">
     <div class="faceCard"><button class="plain offerShare" title="分享作品" aria-label="分享作品" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.62l7.6-4.24M7.7 13.38l7.6 4.24"/></svg><span>分享</span></button>
-      <img src="assets/portrait-a92c6f3822.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
-      <a href="Head_Glance.mp4" class="watchCard" data-film="自然反应" aria-label="播放自然反应，9.6 秒">
-        <span class="watchIcon" aria-hidden="true"></span><span>自然反应</span><small>9.6 秒</small>
+      <img src="assets/portrait-bdff4c7e50.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
+      <a href="Head_Low.mp4?v=8987b6fc3d" class="watchCard" data-film="仰视巡览" aria-label="播放仰视巡览，18 秒">
+        <span class="watchIcon" aria-hidden="true"></span><span>仰视巡览</span><small>18 秒</small>
       </a>
     </div>
     <section id="visit">
       <div class="visitBrand"><svg class="emblem" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <path d="M25 5C15-1 3 7 4 19c1 9 7 13 5 18M27 8C16 2 6 13 10 22c2 4 5 9 4 15M30 11c-9-7-19 1-15 10 3 6 5 11 4 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.55"/>
       <path d="M20 12c5-3 12-2 12 4l-.5 3.4L35 25l-3.2 1.1-.6 3c-.3 3.6-1.5 5.2-5.5 4l-3.1-1M23.5 19c2.7-1.3 3.5-.6 5 .2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
-    </svg><span>角色头雕</span><b>V3</b></div>
+    </svg><span>角色头雕</span><b>V4</b></div>
       <h2>微表情工作台</h2>
-      <p>旋转头部，慢放眨眼与浅笑，观察眼睑、面颊和唇角怎样一起运动。</p>
+      <p>从下方观察鼻翼和颧部，拖动对照两版头雕，或慢放眨眼和浅笑。</p>
       <div class="enter">
         <button class="enterBtn" id="begin3D">进入三维工作台 <span aria-hidden="true">→</span></button>
         <div class="loading" id="networkLine" hidden><div id="loadbar"></div></div>
@@ -561,15 +625,16 @@ body.collapsed #toast{left:50%}
       </div>
       <div class="quickTitle">影片预览</div>
       <nav class="watchList" aria-label="直接观看影片">
-        <a href="Head_360.mp4" data-film="360° 环绕"><i></i>360° 环绕<small>24 秒</small></a>
-        <a href="Head_Expressions.mp4" data-film="动作示范"><i></i>动作示范<small>13.6 秒</small></a>
-        <a href="Micro_Study.mp4" data-film="微表情分解"><i></i>微表情分解<small>35 秒</small></a>
+        <a href="Head_Glance.mp4?v=22fe482356" data-film="自然反应"><i></i>自然反应<small>9.6 秒</small></a>
+        <a href="Head_360.mp4?v=d3d07afe1e" data-film="360° 环绕"><i></i>360° 环绕<small>24 秒</small></a>
+        <a href="Head_Expressions.mp4?v=a5bd840956" data-film="动作示范"><i></i>动作示范<small>13.6 秒</small></a>
+        <a href="Micro_Study.mp4?v=d2b3ce0d9b" data-film="微表情分解"><i></i>微表情分解<small>35 秒</small></a>
       </nav>
     </section>
   </div>
 </div>
 <dialog id="watchTheater" aria-label="影片预览">
-  <div class="panelhead"><h2 id="watchTitle">自然反应</h2><button id="endWatch" type="button" aria-label="关闭影片">×</button></div>
+  <div class="panelhead"><h2 id="watchTitle">仰视巡览</h2><button id="endWatch" type="button" aria-label="关闭影片">×</button></div>
   <video controls playsinline loop muted id="screening" preload="none"></video>
   <p id="watchError" hidden>影片加载失败。<a id="directWatch">打开影片文件</a></p>
 </dialog>
@@ -577,14 +642,14 @@ body.collapsed #toast{left:50%}
   <div class="panelhead"><h2 id="shareHeading">分享作品</h2><button id="shareClose" type="button" aria-label="关闭分享">×</button></div>
   <div class="shareInfo">
     <img id="shareQR" alt="微表情工作台访问二维码" width="129" height="129">
-    <div><h3>微表情工作台 <small>V3</small></h3>
+    <div><h3>微表情工作台 <small>V4</small></h3>
       <p>用手机扫码打开。接收者无需登录，也能播放影片和旋转头雕。</p></div>
   </div>
   <input id="shareLink" readonly aria-label="分享链接" value="https://monsterczs.github.io/elf-portrait-v3/" spellcheck="false">
-  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png" download="微表情工作台-V3.png" target="_blank" rel="noopener">保存分享卡</a></div>
+  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png?v=f1787f61a6" download="微表情工作台-V4.png" target="_blank" rel="noopener">保存分享卡</a></div>
   <button id="sendLink" hidden>使用系统分享</button>
   <div id="copiedHint" role="status" aria-live="polite"></div>
 </dialog>
 
-<script src="viewer.js?v=38138a58b5" defer></script>
+<script src="viewer.js?v=d88cf7b6d3" defer></script>
 </body></html>
