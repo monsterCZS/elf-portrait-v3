@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="color-scheme" content="dark">
-<title>微表情工作台 · 角色头雕 V4</title>
+<title>微表情工作台 · 角色头雕 V5</title>
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#111719">
-<meta name="description" content="旋转精灵头雕，从仰视角度对照鼻翼和颧部，慢放查看七组细微动作。">
-<meta property="og:title" content="微表情工作台 · 角色头雕 V4">
-<meta property="og:description" content="360° 观察角色头部，拖动时间轴查看眼睑、脸颊与唇角的细微联动。">
+<meta name="description" content="旋转精灵头雕，对照耳廓修复和三组俯视参考图，慢放查看七组细微动作。">
+<meta property="og:title" content="微表情工作台 · 角色头雕 V5">
+<meta property="og:description" content="拖动滑块比较耳廓与眉眼的变化，旋转观察正俯视与左右斜俯视。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://monsterczs.github.io/elf-portrait-v3/assets/portrait-bdff4c7e50.jpg">
+<meta property="og:image" content="https://monsterczs.github.io/elf-portrait-v3/assets/portrait-d68562ecde.jpg">
 <meta property="og:url" content="https://monsterczs.github.io/elf-portrait-v3/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/portrait-bdff4c7e50.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/portrait-d68562ecde.jpg" as="image" fetchpriority="high">
 <style>:root{
  --paper:#111719;--drawer:#171e20;--veil:#20282b;--soft:#303a3c;--line:#30393b;--ghost:#91a0a1;--quiet:#b1bdbb;--ink:#f0f0e9;--amber:#efb986;--jade:#87d5c9;--light:#f3e5d1;
  --face:"Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
@@ -297,24 +297,27 @@ body.collapsed #toast{left:50%}
 @media(max-width:480px){#takes button{gap:5px}#takes small{font-size:10px}}
 
 
-#underAngles{left:var(--gap);bottom:calc(var(--gap) + 51px);gap:3px}
-#underAngles button{height:31px;padding:0 13px;font-size:13px}
-#underAngles:not([hidden])~#panHint{display:none}
+.viewAngles{left:var(--gap);bottom:calc(var(--gap) + 51px);gap:3px}
+.viewAngles button{height:31px;padding:0 13px;font-size:13px}
+.viewAngles:not([hidden])~#panHint{display:none}
 #lowCameras{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-#lowCameras img{aspect-ratio:.80}
+#highCameras img,#lowCameras img{aspect-ratio:.80}
 @media(max-width:1160px){
-  #stage:has(#underAngles:not([hidden])) #legend{bottom:calc(var(--gap) + 103px)}
+  #stage:has(.viewAngles:not([hidden])) #legend{bottom:calc(var(--gap) + 103px)}
 }
 @media(max-width:630px){
-  #underAngles{bottom:calc(var(--gap) + 43px);padding:3px;gap:0}
-  #underAngles button{padding:0 9px;height:29px;font-size:12px}
+  .viewAngles{bottom:calc(var(--gap) + 43px);padding:3px;gap:0}
+  .viewAngles button{padding:0 9px;height:29px;font-size:12px}
 }
 @media(max-width:420px){.zoomBox #reset{display:none}.zoomBox button{padding:0 5px}}
 @media(max-width:370px){.zoomBox #zoom{display:none}.focusbar button{padding:0 6px}}
-@media(max-width:326px){.focusbar button{padding:0 4px}#underAngles button{padding:0 7px}}
+@media(max-width:326px){.focusbar button{padding:0 4px}.viewAngles button{padding:0 7px}}
 
 #pairAfter{position:absolute;inset:0;object-fit:contain;height:100%;width:100%;background:#222829}
-#split.paired #source{width:100%!important;height:100%!important}
+#split.paired{background:#1e2526}
+#split.paired #source,#split.paired #pairAfter{width:var(--picW)!important;height:var(--picH)!important;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);object-fit:cover;object-position:var(--pairCenter)}
+#cropPair{position:absolute;bottom:var(--gap);left:var(--gap)}
+#split:not(.paired) #handle div{top:81%}
 #revisionPairs{grid-template-columns:repeat(2,minmax(0,1fr))}
 #revisionPairs img{aspect-ratio:1472 / 778}
 .pairVersion{color:var(--amber);font:14px var(--digits)}
@@ -328,22 +331,63 @@ body.comparing #stage{background:#222829}
   #material i{width:14px;height:14px}
   #stage .stageCtrl button{width:31px;height:31px}
   #stage .stageCtrl{gap:3px}
-  #underAngles{bottom:calc(var(--gap) + 41px);gap:0;padding:3px}
-  #underAngles button,.focusbar button,.zoomBox button{height:28px;padding:0 8px;font-size:12px}
+  .viewAngles{bottom:calc(var(--gap) + 41px);gap:0;padding:3px}
+  .viewAngles button,.focusbar button,.zoomBox button{height:28px;padding:0 8px;font-size:12px}
   .focusbar,.zoomBox{gap:0;padding:3px}
-  #stage:has(#underAngles:not([hidden])) #legend,#legend{width:169px;bottom:calc(var(--gap) + 44px);padding:8px;line-height:1.15;font-size:11px}
+  #stage:has(.viewAngles:not([hidden])) #legend,#legend{width:169px;bottom:calc(var(--gap) + 44px);padding:8px;line-height:1.15;font-size:11px}
 }
 @media(max-height:400px){
   .workbench{grid-template-rows:minmax(0,1fr) 76px}
   .timeline{padding-top:7px}
-  #stage:has(#underAngles:not([hidden])) #legend,#legend{padding:6px;font-size:10px}
+  #stage:has(.viewAngles:not([hidden])) #legend,#legend{padding:6px;font-size:10px}
   #legend .grad{margin:2px 0}
 }
 @media(max-height:515px) and (max-width:427px){
   #material button{width:36px}
-  #stage:has(#underAngles:not([hidden])) #legend{bottom:calc(var(--gap) + 82px)}
+  #stage:has(.viewAngles:not([hidden])) #legend{bottom:calc(var(--gap) + 82px)}
   .focusbar button{padding:0 5px}
 }
+
+
+/* Stage-aware camera controls. Narrow stages retain the full angle set. */
+#stage{container-type:inline-size;container-name:viewport}
+#highCameras{gap:8px}
+#highCameras button{color:var(--light)}
+#filmMenu{max-height:calc(100dvh - 84px);overflow:auto}
+@container viewport (max-width:638px){
+  .focusbar{gap:0;padding:3px}
+  .focusbar button{padding:0 8px}
+  .viewAngles{padding:3px;gap:0}
+  .viewAngles button{padding:0 10px}
+}
+@container viewport (max-width:554px){
+  .focusbar button{padding:0 6px;min-width:0;font-size:12px}
+  .zoomBox #reset{display:none}
+  .zoomBox button{padding:0 4px;min-width:28px}
+  #legend{width:163px;font-size:11px}
+  .viewAngles:not([hidden])~.zoomBox #zoom{display:none}
+}
+@container viewport (max-width:406px){
+  .zoomBox #zoom{display:none}
+  .focusbar button{padding:0 5px}
+  .viewAngles button{padding:0 8px}
+}
+@container viewport (max-width:347px){
+  #material{gap:1px;padding:3px}
+  #material button{width:33px;letter-spacing:0}
+  #stage .stageCtrl button{width:31px}
+  .focusbar button{padding:0 3px}
+  .zoomBox button{min-width:24px;padding:0 2px}
+  .viewAngles button{padding:0 7px}
+}
+@media(max-height:515px) and (max-width:492px){
+  #material button{width:34px}
+}
+@media(max-height:515px) and (max-width:356px){
+  #material button{width:30px}
+  #stage .stageCtrl button{width:27px}
+}
+
 
 #boot{background:radial-gradient(ellipse at 29% 40%,#242c2e,#101719 62%,#0d1315);overflow:auto;display:block;padding:max(4vh,26px) 5vw}
 #welcome{min-height:100%;margin:auto;display:grid;align-content:center;align-items:center;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6.5vw,90px);width:min(970px,100%)}
@@ -388,7 +432,7 @@ body.comparing #stage{background:#222829}
   #visit{position:relative;padding:0 6vw}
   .visitBrand{display:none}
   #visit h2{font-size:26px;letter-spacing:.04em;margin:22px 0 8px}
-  #visit h2:after{content:"V4";font:500 13px var(--digits);color:var(--amber);border:1px solid #efb98654;border-radius:5px;padding:3px 6px;margin-left:10px;vertical-align:middle}
+  #visit h2:after{content:"V5";font:500 13px var(--digits);color:var(--amber);border:1px solid #efb98654;border-radius:5px;padding:3px 6px;margin-left:10px;vertical-align:middle}
   #visit p{font-size:14px;line-height:1.65}
   .enter{margin:16px 0 21px}.enterBtn{height:45px}
   #loadtext{font-size:12px;margin-top:8px}.quickTitle{margin-bottom:7px}
@@ -438,6 +482,84 @@ body.comparing #stage{background:#222829}
   header nav #save span,header nav #save i:last-child{display:none}
 }
 
+#openProof{display:flex;align-items:center;width:100%;justify-content:center;gap:9px;padding:0 12px;height:42px;border:1px solid #56615d;color:#ffdbb8;background:#26313296;margin-top:12px;border-radius:10px;letter-spacing:.4px}
+#openProof:hover{background:#334040;color:var(--light)}
+#openProof svg{width:19px;height:19px;flex-shrink:0}
+#openProof[hidden]{display:none!important}
+#folio{width:min(1510px,97vw);max-width:none;max-height:none;height:min(1060px,96dvh);border:1px solid #414b4b;background:#141b1d;color:var(--ink);padding:0;overflow:hidden;border-radius:16px}
+#folio[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#folio::backdrop{background:#070a0eee;backdrop-filter:blur(8px)}
+.proofTop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:13px 20px;border-bottom:1px solid #313a3b}
+#proofHead{font:600 18px var(--face);letter-spacing:1px;margin:0;white-space:nowrap}
+#proofHead span{color:var(--amber);font:500 13px var(--digits);margin-left:5px}
+#shutProof{justify-self:end;font-size:25px;width:36px;padding:0;color:var(--quiet)}
+#families,#proofChoices{display:flex;align-items:center;gap:4px;justify-content:center}
+#families{background:#0e1416;border-radius:10px;padding:3px}
+#families button,#proofChoices button{font-size:14px;color:#c4cfcd;padding:0 17px;height:36px}
+#folio button[aria-pressed="true"]{background:#45382e;color:#ffdbb8}
+#proofSpace{display:grid;align-items:center;justify-items:center;position:relative;background:radial-gradient(ellipse at center,#263132 2%,#101718 74%);overflow:hidden;min-height:0;min-width:0}
+#proofFeedback{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#d7dad4;pointer-events:none}
+#proofPic{--bar:50%;position:absolute;background:#242626;overflow:hidden;touch-action:pan-y pinch-zoom}
+#proofPic img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;max-height:none;max-width:none;pointer-events:none}
+#proofOld{clip-path:inset(0 calc(100% - var(--bar)) 0 0)}
+#proofDivider{height:100%;width:2px;background:#fef6e2;box-shadow:0 0 15px #16161875;position:absolute;left:var(--bar);transform:translateX(-1px);pointer-events:none}
+#proofDivider:before{content:'‹  ›';position:absolute;top:81%;left:50%;transform:translate(-50%,-50%);height:38px;width:38px;border-radius:50%;display:grid;place-items:center;white-space:pre;font:600 20px var(--face);color:#332820;box-shadow:0 3px 10px #0003;background:#fff4e7}
+#proofPic.edge #proofDivider{display:none}
+#proofRange{position:absolute;inset:0;appearance:none;width:100%;height:100%;background:none;opacity:0;cursor:ew-resize;padding:0;margin:0;touch-action:pan-y pinch-zoom}
+#proofRange::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#proofRange::-moz-range-thumb{opacity:0;width:1px;height:100%}
+#proofPic:has(#proofRange:focus-visible){outline:2px solid var(--amber);outline-offset:-3px}
+#proofA,#proofB{position:absolute;top:14px;padding:0 14px;height:32px;backdrop-filter:blur(10px);border:1px solid #ffe7d52b;background:#151b1dbc;color:#fff7ec;font-size:14px;border-radius:18px;text-shadow:0 1px 3px #0006}
+#proofA{left:14px}#proofB{right:14px}
+#proofA:hover,#proofB:hover{background:#242526}
+.proofDesc{padding:12px 23px 16px;border-top:1px solid #313a3b}
+#proofChoices{margin-bottom:10px}
+#proofChoices button{min-width:78px}
+.proofActions{display:flex;align-items:center;gap:14px}
+.proofActions p{margin:0 auto 0 0;color:var(--quiet);font-size:14px}
+#proof3D,#sendProof{font:500 14px var(--face);display:inline-flex;justify-content:center;align-items:center;height:39px;padding:0 19px;gap:9px;border-radius:9px;border:1px solid #465154;color:#ebeeeb;text-decoration:none;white-space:nowrap}
+#proof3D{background:var(--light);border:none;color:#181d1f}
+#proofFallback{width:100%;background:#131a1b;user-select:text;margin-top:8px;border:1px solid var(--quiet)}
+@media(max-width:780px){
+  #folio{height:100dvh;width:100vw;max-width:100vw;border:0;border-radius:0}
+  .proofTop{padding:10px 12px}
+  #proofHead{display:none}.proofTop{grid-template-columns:1fr auto}
+  #families{justify-self:start}#families button,#proofChoices button{font-size:13px;padding:0 12px}
+  #proofChoices{gap:3px}
+  #proofChoices button{min-width:0;flex:1}
+  .proofDesc{padding:10px 12px max(env(safe-area-inset-bottom),14px)}
+  .proofActions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .proofActions p{font-size:13px;grid-column:1/-1;text-align:center;margin:0}
+  #proofA,#proofB{font-size:12px;top:8px;height:29px;padding:0 10px}
+  #proofA{left:9px}#proofB{right:9px}
+  #proofDivider:before{width:33px;height:33px;font-size:17px}
+}
+@media(max-width:394px){
+  .proofDesc{padding-left:7px;padding-right:7px}
+  #proofChoices button,#families button{font-size:12px;padding:0 7px}
+  #proof3D,#sendProof{font-size:13px;padding:0 9px}
+}
+@media(max-height:490px){
+ #folio{height:100dvh;width:100vw;border:0;border-radius:0}
+ #proofHead,#proofNote{display:none}
+ .proofTop{padding:2px 8px;grid-template-columns:1fr auto}
+ #families{justify-self:start}
+ #families button,#proofChoices button,#proof3D,#sendProof{height:31px;font-size:12px;min-width:0;padding:0 9px}
+ .proofDesc{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:5px 8px}
+ #proofChoices{margin:0}
+ .proofActions{display:flex;gap:6px}
+}
+@media(max-height:490px) and (max-width:532px){
+ .proofDesc{display:grid;grid-template-columns:1fr;justify-items:center}
+}
+#proofPic img{object-fit:cover;object-position:var(--focal)}
+#proofPic.room{overflow:visible}
+#proofPic.room #proofA,#proofPic.room #proofB,#proofPic.room #fitProof{top:-42px}
+#fitProof{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:13px;color:#fff4e4;backdrop-filter:blur(9px);background:#192223b8;border:1px solid #ffe7d531;height:29px;border-radius:17px}
+#proofPic #proofDivider:before{pointer-events:none}
+#proofRange:active~button{opacity:.3;pointer-events:none}
+@media(max-height:490px){#proofA,#proofB{height:27px;top:7px;left:7px;font-size:12px;padding:0 8px}#proofB{left:auto;right:7px}}
+
 </style>
 </head>
 <body>
@@ -447,7 +569,7 @@ body.comparing #stage{background:#222829}
       <path d="M25 5C15-1 3 7 4 19c1 9 7 13 5 18M27 8C16 2 6 13 10 22c2 4 5 9 4 15M30 11c-9-7-19 1-15 10 3 6 5 11 4 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.55"/>
       <path d="M20 12c5-3 12-2 12 4l-.5 3.4L35 25l-3.2 1.1-.6 3c-.3 3.6-1.5 5.2-5.5 4l-3.1-1M23.5 19c2.7-1.3 3.5-.6 5 .2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
     </svg>
-    <h1>微表情工作台</h1><span class="ver">V4</span>
+    <h1>微表情工作台</h1><span class="ver">V5</span>
   </div>
   <nav>
     <button id="help" class="plain" title="操作说明" aria-label="操作说明"><i data-icon="question"></i><span>操作说明</span></button>
@@ -467,6 +589,7 @@ body.comparing #stage{background:#222829}
        <div id="handle"><div><i data-icon="split"></i></div></div>
        <div id="leftLabel">生成参考</div><div id="rightLabel">三维模型</div>
        <input id="wipe" type="range" min="0" max="100" value="50" step=".1" aria-label="拖动参考图与模型的分界线">
+       <button class="glass" id="cropPair" hidden>查看全图</button>
        <button class="glass" id="closeRef"><i data-icon="x"></i>结束对照</button>
      </div>
      <div class="tools" id="material" aria-label="查看方式">
@@ -475,6 +598,7 @@ body.comparing #stage{background:#222829}
        <button data-mode="4" title="网格位移 · 3"><i data-icon="wave"></i>位移</button>
        <button data-mode="1" title="素模 · 4"><i data-icon="clay"></i>素模</button>
        <button data-mode="3" title="表面法线 · 5"><i data-icon="norm"></i>法线</button>
+       <button data-mode="2" title="不受灯光影响的皮肤底色 · 6"><i data-icon="pigment"></i>底色</button>
      </div>
      <div class="stageCtrl">
        <button id="light" class="glass iconOnly" aria-label="镜头和灯光" title="镜头和灯光"><i data-icon="sun"></i></button>
@@ -493,9 +617,24 @@ body.comparing #stage{background:#222829}
        <button data-view="face">面部</button>
        <button data-view="eye">眼周</button>
        <button data-view="mouth">唇部</button>
+       <button data-view="ear" aria-expanded="false" aria-controls="earAngles" title="耳廓近景 · E">耳廓</button>
+       <button data-view="above" aria-expanded="false" aria-controls="aboveAngles" title="俯视 · H">俯视</button>
        <button data-view="under" aria-expanded="false" aria-controls="underAngles" title="仰视 · U">仰视</button>
      </div>
-     <div id="underAngles" class="tools" hidden role="group" aria-label="仰视角度">
+     <div id="earAngles" class="tools viewAngles" hidden role="group" aria-label="角色耳廓近景">
+       <button data-view="ear" title="角色右耳和上耳轮">右耳</button>
+       <button data-view="earBack" title="从后面检查右耳轮">右耳背</button>
+       <button data-view="earLeft" title="角色左耳和耳甲腔">左耳</button>
+       <button data-view="earLeftBack" title="从后面检查左耳轮">左耳背</button>
+     </div>
+     <div id="aboveAngles" class="tools viewAngles" hidden role="group" aria-label="俯视角度">
+       <button data-view="aboveLeft" title="鼻尖朝画面左侧 · 俯视 23°">左斜</button>
+       <button data-view="above" title="正面俯视 26°">正俯</button>
+       <button data-view="aboveRight" title="鼻尖朝画面右侧 · 俯视 19°">右斜</button>
+       <button data-view="aboveBrow" title="眉弓、眼窝与鼻根">眉骨</button>
+       <button data-view="aboveCheek" title="下眼睑与颧骨">颧骨</button>
+     </div>
+     <div id="underAngles" class="tools viewAngles" hidden role="group" aria-label="仰视角度">
        <button data-view="underLeft" title="左前方仰视 32°">左斜</button>
        <button data-view="under" title="正面仰视 28°">正仰</button>
        <button data-view="underRight" title="右前方仰视 32°">右斜</button>
@@ -560,17 +699,19 @@ body.comparing #stage{background:#222829}
      <div id="sliders"></div>
    </div>
    <div class="body" id="compare" role="tabpanel" hidden>
-     <div class="panelhead"><h2>仰视修订</h2><span class="pairVersion">V3　/　V4</span></div>
-     <p class="helptext">拖动分隔线比较两版头雕。两侧使用相同镜头、光位和材质。</p>
+     <div class="panelhead"><h2>俯视参考</h2><button id="expandProof" class="link" aria-haspopup="dialog">大图与分享　↗</button></div>
+     <p class="helptext">选择角度，拖动分隔线对照生成参考与静息模型。左右按鼻尖在画面中的朝向标记。</p>
+     <div class="gallery" id="highCameras"></div>
+     <div class="panelhead"><h2>耳廓与面部</h2><span class="pairVersion">V4　/　V5</span></div>
+     <p class="helptext">两版使用相同镜头和灯位。「耳廓底色」关闭光影，只比较贴图。</p>
      <div class="gallery" id="revisionPairs"></div>
      <div class="panelhead"><h2>仰视参考</h2></div>
-     <p class="helptext">选择视角，在画面上左右滑动，比较生成参考与静息头雕。</p>
      <div class="gallery" id="lowCameras"></div>
      <div class="panelhead"><h2>平视与侧面</h2></div>
      <div id="cameras" class="gallery"></div>
      <div class="panelhead"><h2>动作与局部参考</h2></div>
      <div class="gallery" id="detailRefs"></div>
-     <p class="helptext">生成参考来自原始角色。仰视机位用眼角、嘴角等标志拟合，鼻尖、下颌和耳尖的位置可能有偏差。</p>
+     <p class="helptext">生成参考来自原始角色。俯仰机位由眼角、嘴角等标志拟合，鼻尖、下颌和耳尖的位置可能有偏差。</p>
    </div>
  </aside>
 </main>
@@ -580,6 +721,7 @@ body.comparing #stage{background:#222829}
   <button id="parameters"><i data-icon="tune"></i><span>保存可调参数<small>JSON · 表情、灯光和镜头</small></span></button>
 </section>
 <section class="popover menu" id="filmMenu" hidden>
+  <button data-file="Head_High.mp4"><i data-icon="orbit"></i><span>俯视与耳廓<small>20 秒</small></span></button>
   <button data-file="Head_Low.mp4"><i data-icon="orbit"></i><span>仰视巡览<small>18 秒</small></span></button>
   <button data-file="Head_Glance.mp4"><i data-icon="play"></i><span>自然反应<small>9.6 秒</small></span></button>
   <button data-file="Head_Expressions.mp4"><i data-icon="play"></i><span>表情表演<small>13.6 秒</small></span></button>
@@ -593,63 +735,91 @@ body.comparing #stage{background:#222829}
 <template id="manual">
   <div class="instructions">
     <div><h3>观察动作</h3><p>拖动头部旋转，滚轮缩放。右键拖动或按住 Shift 平移，双击回正。触屏支持双指缩放、平移。</p></div>
-    <div><h3>仰视检查</h3><p>点击「仰视」或按 U 切换五个低机位。在「对照」里拖动分隔线，比对两版鼻翼和面颊，或对照生成参考与静息模型。</p></div>
+    <div><h3>检查耳廓与骨面</h3><p>按 E 切换两侧耳廓和耳背，按 6 查看无光照的底色。按 H 或 U 切换俯视与仰视角度。在「对照」里拖动分隔线，比较两版模型或生成参考。</p></div>
     <div><h3>连续表演</h3><p>「自然反应」里，视线先移动，转头、呼吸和微笑随后跟上。「动作示范」便于逐项检查。点击任一名称可从头重播。</p></div>
     <div><h3>分段慢放</h3><p>选取动作后，头颈会保持稳定，短动作按 1/8 速度循环。点击下方的片段循环按钮可返回完整表演。</p></div>
     <div><h3>肌肉和位移</h3><p>暖色显示控制量较高的肌纤维方向。位移根据静息位置和当前顶点位置计算，排除了头颈整体动作。毫米值采用 225 毫米头高的设定比例。</p></div>
     <div><h3>微调与导出</h3><p>保留画面里的表情再调节左右强度。PNG 记录画面，GLB 烘焙姿态，JSON 保留可再次微调的参数。肌肉示意和影片级光照仅在本查看器内显示。所有计算都在本机运行。</p></div>
-    <div class="shortcuts"><kbd>空格</kbd>播放或暂停　<kbd>←</kbd><kbd>→</kbd>逐帧　<kbd>U</kbd>仰视　<kbd>R</kbd>环绕　<kbd>F</kbd>全屏　<kbd>0</kbd>复位　<kbd>1–5</kbd>显示模式</div>
+    <div class="shortcuts"><kbd>空格</kbd>播放或暂停　<kbd>←</kbd><kbd>→</kbd>逐帧　<kbd>E</kbd>耳廓　<kbd>H</kbd>俯视　<kbd>U</kbd>仰视　<kbd>R</kbd>环绕　<kbd>F</kbd>全屏　<kbd>0</kbd>复位　<kbd>1–6</kbd>显示模式</div>
   </div>
 </template>
 <div role="status" id="toast" hidden></div>
 <div id="boot">
   <div id="welcome">
     <div class="faceCard"><button class="plain offerShare" title="分享作品" aria-label="分享作品" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.62l7.6-4.24M7.7 13.38l7.6 4.24"/></svg><span>分享</span></button>
-      <img src="assets/portrait-bdff4c7e50.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
-      <a href="Head_Low.mp4?v=8987b6fc3d" class="watchCard" data-film="仰视巡览" aria-label="播放仰视巡览，18 秒">
-        <span class="watchIcon" aria-hidden="true"></span><span>仰视巡览</span><small>18 秒</small>
+      <img src="assets/portrait-d68562ecde.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
+      <a href="Head_High.mp4?v=88e4a2b868" class="watchCard" data-film="俯视与双耳" aria-label="播放俯视与双耳，20 秒">
+        <span class="watchIcon" aria-hidden="true"></span><span>俯视与双耳</span><small>20 秒</small>
       </a>
     </div>
     <section id="visit">
       <div class="visitBrand"><svg class="emblem" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <path d="M25 5C15-1 3 7 4 19c1 9 7 13 5 18M27 8C16 2 6 13 10 22c2 4 5 9 4 15M30 11c-9-7-19 1-15 10 3 6 5 11 4 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.55"/>
       <path d="M20 12c5-3 12-2 12 4l-.5 3.4L35 25l-3.2 1.1-.6 3c-.3 3.6-1.5 5.2-5.5 4l-3.1-1M23.5 19c2.7-1.3 3.5-.6 5 .2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
-    </svg><span>角色头雕</span><b>V4</b></div>
+    </svg><span>角色头雕</span><b>V5</b></div>
       <h2>微表情工作台</h2>
-      <p>从下方观察鼻翼和颧部，拖动对照两版头雕，或慢放眨眼和浅笑。</p>
+      <p>从双耳转至眉眼，俯看鼻梁与颧骨的轮廓。拖动分界线，对照两版头雕。</p>
       <div class="enter">
         <button class="enterBtn" id="begin3D">进入三维工作台 <span aria-hidden="true">→</span></button>
+        <button id="openProof" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 1v22M5 12h4m-2-2-2 2 2 2m12-2h-4m2-2 2 2-2 2"/></svg>看耳廓与俯视对照图</button>
         <div class="loading" id="networkLine" hidden><div id="loadbar"></div></div>
-        <div id="loadtext" role="status">加载交互模型约需 100 MB，可直接观看影片。</div>
+        <div id="loadtext" role="status">正在准备预览…</div>
         <div id="fallback" hidden><button id="reload3D">重新加载三维场景</button></div>
       </div>
       <div class="quickTitle">影片预览</div>
       <nav class="watchList" aria-label="直接观看影片">
-        <a href="Head_Glance.mp4?v=22fe482356" data-film="自然反应"><i></i>自然反应<small>9.6 秒</small></a>
-        <a href="Head_360.mp4?v=d3d07afe1e" data-film="360° 环绕"><i></i>360° 环绕<small>24 秒</small></a>
-        <a href="Head_Expressions.mp4?v=a5bd840956" data-film="动作示范"><i></i>动作示范<small>13.6 秒</small></a>
-        <a href="Micro_Study.mp4?v=d2b3ce0d9b" data-film="微表情分解"><i></i>微表情分解<small>35 秒</small></a>
+        <a href="Head_Low.mp4?v=ce53a27f69" data-film="仰视巡览"><i></i>仰视巡览<small>18 秒</small></a>
+        <a href="Head_Glance.mp4?v=9b1d12ed8c" data-film="自然反应"><i></i>自然反应<small>9.6 秒</small></a>
+        <a href="Head_360.mp4?v=e2979e163d" data-film="360° 环绕"><i></i>360° 环绕<small>24 秒</small></a>
+        <a href="Head_Expressions.mp4?v=3909c1ffb0" data-film="动作示范"><i></i>动作示范<small>13.6 秒</small></a>
+        <a href="Micro_Study.mp4?v=eee819c978" data-film="微表情分解"><i></i>微表情分解<small>35 秒</small></a>
       </nav>
     </section>
   </div>
 </div>
 <dialog id="watchTheater" aria-label="影片预览">
-  <div class="panelhead"><h2 id="watchTitle">仰视巡览</h2><button id="endWatch" type="button" aria-label="关闭影片">×</button></div>
+  <div class="panelhead"><h2 id="watchTitle">俯视与双耳</h2><button id="endWatch" type="button" aria-label="关闭影片">×</button></div>
   <video controls playsinline loop muted id="screening" preload="none"></video>
   <p id="watchError" hidden>影片加载失败。<a id="directWatch">打开影片文件</a></p>
 </dialog>
-<dialog id="shareSheet" aria-labelledby="shareHeading">
+<dialog id="folio" aria-labelledby="proofHead">
+  <div class="proofTop">
+    <h2 id="proofHead">头雕对照 <span>V5</span></h2>
+    <div id="families" role="group" aria-label="查看内容">
+      <button data-part="0">耳廓修复</button><button data-part="1">俯视造型</button><button data-part="2">生成参考</button>
+    </div>
+    <button type="button" id="shutProof" aria-label="关闭对照" autofocus>×</button>
+  </div>
+  <div id="proofSpace">
+    <div id="proofPic">
+      <img id="proofNew" alt="" draggable="false"><img id="proofOld" alt="" draggable="false">
+      <div id="proofDivider" aria-hidden="true"></div>
+      <input type="range" id="proofRange" min="0" max="100" value="50" aria-label="拖动对照分界线">
+      <button id="fitProof" hidden>全图</button><button id="proofA"></button><button id="proofB"></button>
+    </div>
+    <div id="proofFeedback" role="status">加载图片…</div>
+  </div>
+  <div class="proofDesc">
+    <div id="proofChoices" role="group" aria-label="对照机位"></div>
+    <div class="proofActions">
+      <p id="proofNote"></p>
+      <button id="sendProof">复制对照链接</button>
+      <a href="?view=3d" id="proof3D">三维查看 <span aria-hidden="true">↗</span></a>
+    </div>
+    <input readonly hidden id="proofFallback" aria-label="对照链接">
+  </div>
+</dialog><dialog id="shareSheet" aria-labelledby="shareHeading">
   <div class="panelhead"><h2 id="shareHeading">分享作品</h2><button id="shareClose" type="button" aria-label="关闭分享">×</button></div>
   <div class="shareInfo">
     <img id="shareQR" alt="微表情工作台访问二维码" width="129" height="129">
-    <div><h3>微表情工作台 <small>V4</small></h3>
+    <div><h3>微表情工作台 <small>V5</small></h3>
       <p>用手机扫码打开。接收者无需登录，也能播放影片和旋转头雕。</p></div>
   </div>
   <input id="shareLink" readonly aria-label="分享链接" value="https://monsterczs.github.io/elf-portrait-v3/" spellcheck="false">
-  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png?v=f1787f61a6" download="微表情工作台-V4.png" target="_blank" rel="noopener">保存分享卡</a></div>
+  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png?v=373f29b8e3" download="微表情工作台-V5.png" target="_blank" rel="noopener">保存分享卡</a></div>
   <button id="sendLink" hidden>使用系统分享</button>
   <div id="copiedHint" role="status" aria-live="polite"></div>
 </dialog>
 
-<script src="viewer.js?v=571ca27b33" defer></script>
+<script src="viewer.js?v=0d7ee0a145" defer></script>
 </body></html>
