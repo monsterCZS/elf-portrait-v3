@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="color-scheme" content="dark">
-<title>微表情工作台 · 角色头雕 V6</title>
+<title>微表情工作台 · 角色头雕 V6.2</title>
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#111719">
 <meta name="description" content="旋转精灵头雕，对照下颌、耳廓和俯视参考图，慢放查看七组细微动作。">
-<meta property="og:title" content="微表情工作台 · 角色头雕 V6">
+<meta property="og:title" content="微表情工作台 · 角色头雕 V6.2">
 <meta property="og:description" content="拖动查看双耳的高精度素模与写实表面，旋转检查下颌、耳背和眼窝。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://monsterczs.github.io/elf-portrait-v3/assets/portrait-c283bd2e04.jpg">
+<meta property="og:image" content="https://monsterczs.github.io/elf-portrait-v3/assets/portrait-274f32afa1.jpg">
 <meta property="og:url" content="https://monsterczs.github.io/elf-portrait-v3/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/portrait-c283bd2e04.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/portrait-274f32afa1.jpg" as="image" fetchpriority="high">
 <style>:root{
  --paper:#111719;--drawer:#171e20;--veil:#20282b;--soft:#303a3c;--line:#30393b;--ghost:#91a0a1;--quiet:#b1bdbb;--ink:#f0f0e9;--amber:#efb986;--jade:#87d5c9;--light:#f3e5d1;
  --face:"Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
@@ -432,6 +432,24 @@ body.comparing #stage{background:#222829}
  }
 }
 
+#earDetail{margin-left:3px;color:var(--amber);font-weight:600;min-width:48px}
+#earDetail.on{background:#62452e;color:#fff0de}
+#earDetail[aria-busy=true]{opacity:.78}
+#earAngles [data-view=earLeft]{margin-left:4px}
+@container viewport (max-width:750px){
+ #earAngles{gap:1px;padding:3px;max-width:calc(100% - 2 * var(--gap))}
+ #earAngles button{font-size:12px;padding:0 clamp(2px,calc((100cqw - 275px) / 18),9px);white-space:nowrap;min-width:0}
+ #earAngles #earDetail{width:clamp(34px,10cqw,48px);padding:0}
+}
+@container viewport (max-width:360px){
+ #earAngles button{font-size:11px}
+}
+@media(max-height:515px){
+ @container viewport (max-width:615px){
+  #stage:has(#earAngles:not([hidden])) #legend{bottom:calc(var(--gap) + 82px)}
+ }
+}
+
 #boot{background:radial-gradient(ellipse at 29% 40%,#242c2e,#101719 62%,#0d1315);overflow:auto;display:block;padding:max(4vh,26px) 5vw}
 #welcome{min-height:100%;margin:auto;display:grid;align-content:center;align-items:center;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6.5vw,90px);width:min(970px,100%)}
 .faceCard{position:relative;margin:0;isolation:isolate;border-radius:22px;overflow:hidden;max-height:76vh;background:#464340;aspect-ratio:4/5;width:100%}
@@ -475,7 +493,7 @@ body.comparing #stage{background:#222829}
   #visit{position:relative;padding:0 6vw}
   .visitBrand{display:none}
   #visit h2{font-size:26px;letter-spacing:.04em;margin:22px 0 8px}
-  #visit h2:after{content:"V6";font:500 13px var(--digits);color:var(--amber);border:1px solid #efb98654;border-radius:5px;padding:3px 6px;margin-left:10px;vertical-align:middle}
+  #visit h2:after{content:"V6.2";font:500 13px var(--digits);color:var(--amber);border:1px solid #efb98654;border-radius:5px;padding:3px 6px;margin-left:10px;vertical-align:middle}
   #visit p{font-size:14px;line-height:1.65}
   .enter{margin:16px 0 21px}.enterBtn{height:45px}
   #loadtext{font-size:12px;margin-top:8px}.quickTitle{margin-bottom:7px}
@@ -640,7 +658,7 @@ body.comparing #stage{background:#222829}
       <path d="M25 5C15-1 3 7 4 19c1 9 7 13 5 18M27 8C16 2 6 13 10 22c2 4 5 9 4 15M30 11c-9-7-19 1-15 10 3 6 5 11 4 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.55"/>
       <path d="M20 12c5-3 12-2 12 4l-.5 3.4L35 25l-3.2 1.1-.6 3c-.3 3.6-1.5 5.2-5.5 4l-3.1-1M23.5 19c2.7-1.3 3.5-.6 5 .2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
     </svg>
-    <h1>微表情工作台</h1><span class="ver">V6</span>
+    <h1>微表情工作台</h1><span class="ver">V6.2</span>
   </div>
   <nav>
     <button id="help" class="plain" title="操作说明" aria-label="操作说明"><i data-icon="question"></i><span>操作说明</span></button>
@@ -701,11 +719,14 @@ body.comparing #stage{background:#222829}
      </div>
      <div id="earAngles" class="tools viewAngles" hidden role="group" aria-label="角色耳廓近景">
        <button data-view="ear" title="角色右耳和上耳轮">右耳</button>
+       <button data-view="earHigh" title="右耳俯视 38°">右俯</button>
        <button data-view="earSide" title="右侧正侧面">右侧</button>
-       <button data-view="earBack" title="从后面检查右耳轮">右耳背</button>
+       <button data-view="earBack" title="从后面检查右耳轮">右背</button>
        <button data-view="earLeft" title="角色左耳和耳甲腔">左耳</button>
+       <button data-view="earLeftHigh" title="左耳俯视 32°">左俯</button>
        <button data-view="earLeftSide" title="左侧正侧面">左侧</button>
-       <button data-view="earLeftBack" title="从后面检查左耳轮">左耳背</button>
+       <button data-view="earLeftBack" title="从后面检查左耳轮">左背</button>
+       <button id="earDetail" aria-label="切换当前耳朵的 L6 微距网格" aria-pressed="false" title="精雕近看 · 按需加载当前侧的 L6 网格">精雕</button>
      </div>
      <div id="aboveAngles" class="tools viewAngles" hidden role="group" aria-label="俯视角度">
        <button data-view="aboveLeft" title="鼻尖朝画面左侧 · 俯视 23°">左斜</button>
@@ -785,16 +806,16 @@ body.comparing #stage{background:#222829}
      <div class="panelhead"><h2>高精度素模与写实</h2><span class="pairVersion">2560 × 3200</span></div>
      <p class="helptext">四张微距对照来自局部细分的静态模型。选好机位后可以放大看细纹。</p>
      <div class="gallery" id="earMacroPairs"></div>
-     <div class="panelhead"><h2>耳廓生成参考</h2><span class="pairVersion">V6</span></div>
+     <div class="panelhead"><h2>耳廓生成参考</h2><span class="pairVersion">V6.2</span></div>
      <p class="helptext">左边为生成参考，右边为实时模型。机位按耳尖、耳屏和耳垂等位置拟合。</p>
      <div class="gallery" id="earCameras"></div>
-     <div class="panelhead"><h2>下颌贴图</h2><span class="pairVersion">V5.2　/　V6</span></div>
+     <div class="panelhead"><h2>下颌贴图</h2><span class="pairVersion">V5.2　/　V6.2</span></div>
      <p class="helptext">上排比较修复前后。下排拖动分界线，检查同一角度的素模与写实轮廓。</p>
      <div class="gallery" id="jawPairs"></div>
-     <div class="panelhead"><h2>俯视参考</h2><span class="pairVersion">V6</span></div>
+     <div class="panelhead"><h2>俯视参考</h2><span class="pairVersion">V6.2</span></div>
      <p class="helptext">选择角度，拖动分隔线对照生成参考与静息模型。左右按鼻尖在画面中的朝向标记。</p>
      <div class="gallery" id="highCameras"></div>
-     <div class="panelhead"><h2>眉眼与颧部</h2><span class="pairVersion">V4　/　V6</span></div>
+     <div class="panelhead"><h2>眉眼与颧部</h2><span class="pairVersion">V4　/　V6.2</span></div>
      <p class="helptext">两版使用相同镜头和灯位。素模可以单独查看眉弓和鼻梁的过渡。</p>
      <div class="gallery" id="revisionPairs"></div>
      <div class="panelhead"><h2>仰视参考</h2></div>
@@ -809,7 +830,7 @@ body.comparing #stage{background:#222829}
 </main>
 <section class="popover menu" id="saveMenu" hidden>
   <button id="snapshot"><i data-icon="camera"></i><span>保存当前画面<small>PNG · 纯画面</small></span></button>
-  <button id="freeze"><i data-icon="cube"></i><span>烘焙当前表情<small>GLB · 静态网格和材质</small></span></button>
+  <button id="freeze"><i data-icon="cube"></i><span>烘焙当前表情<small>GLB · 标准网格和材质</small></span></button>
   <button id="parameters"><i data-icon="tune"></i><span>保存可调参数<small>JSON · 表情、灯光和镜头</small></span></button>
 </section>
 <section class="popover menu" id="filmMenu" hidden>
@@ -828,11 +849,11 @@ body.comparing #stage{background:#222829}
 <template id="manual">
   <div class="instructions">
     <div><h3>观察动作</h3><p>拖动头部旋转，滚轮缩放。右键拖动或按住 Shift 平移，双击回正。触屏支持双指缩放、平移。</p></div>
-    <div><h3>检查下颌与耳廓</h3><p>按 J 切换下颌角度。按 1、4、6 依次查看写实、素模、底色。按 E 切换两侧耳廓和耳背，按 6 查看无光照的底色。按 H 或 U 切换俯视与仰视角度。在「对照」里拖动分隔线，比较两版模型或生成参考。</p></div>
+    <div><h3>检查下颌与耳廓</h3><p>按 J 切换下颌角度。按 1、4、6 依次查看写实、素模、底色。按 E 切换双耳的侧面、俯视和背面。点「精雕」为当前这侧加载微距网格，显示 L6 时可放大观察。再次点按可恢复标准网格。按 H 或 U 切换俯视与仰视角度。在「对照」里拖动分隔线，比较两版模型或生成参考。</p></div>
     <div><h3>连续表演</h3><p>「自然反应」里，视线先移动，转头、呼吸和微笑随后跟上。「动作示范」便于逐项检查。点击任一名称可从头重播。</p></div>
     <div><h3>分段慢放</h3><p>选取动作后，头颈会保持稳定，短动作按 1/8 速度循环。点击下方的片段循环按钮可返回完整表演。</p></div>
     <div><h3>肌肉和位移</h3><p>暖色显示控制量较高的肌纤维方向。位移根据静息位置和当前顶点位置计算，排除了头颈整体动作。毫米值采用 225 毫米头高的设定比例。</p></div>
-    <div><h3>微调与导出</h3><p>保留画面里的表情再调节左右强度。PNG 记录画面，GLB 烘焙姿态，JSON 保留可再次微调的参数。肌肉示意和影片级光照仅在本查看器内显示。所有计算都在本机运行。</p></div>
+    <div><h3>微调与导出</h3><p>保留画面里的表情再调节左右强度。PNG 记录画面，GLB 在标准动画网格上烘焙姿态，JSON 保留可再次微调的参数。肌肉示意和影片级光照仅在本查看器内显示。所有计算都在本机运行。</p></div>
     <div class="shortcuts"><kbd>空格</kbd>播放或暂停　<kbd>←</kbd><kbd>→</kbd>逐帧　<kbd>E</kbd>耳廓　<kbd>H</kbd>俯视　<kbd>U</kbd>仰视　<kbd>R</kbd>环绕　<kbd>F</kbd>全屏　<kbd>0</kbd>复位　<kbd>1–6</kbd>显示模式</div>
   </div>
 </template>
@@ -840,8 +861,8 @@ body.comparing #stage{background:#222829}
 <div id="boot">
   <div id="welcome">
     <div class="faceCard"><button class="plain offerShare" title="分享作品" aria-label="分享作品" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.62l7.6-4.24M7.7 13.38l7.6 4.24"/></svg><span>分享</span></button>
-      <img src="assets/portrait-c283bd2e04.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
-      <a href="Head_Ear.mp4?v=69758df3df" class="watchCard" data-film="双耳微距" aria-label="播放双耳微距，20 秒">
+      <img src="assets/portrait-274f32afa1.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
+      <a href="Head_Ear.mp4?v=a8396b06ad" class="watchCard" data-film="双耳微距" aria-label="播放双耳微距，20 秒">
         <span class="watchIcon" aria-hidden="true"></span><span>双耳微距</span><small>20 秒</small>
       </a>
     </div>
@@ -849,7 +870,7 @@ body.comparing #stage{background:#222829}
       <div class="visitBrand"><svg class="emblem" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <path d="M25 5C15-1 3 7 4 19c1 9 7 13 5 18M27 8C16 2 6 13 10 22c2 4 5 9 4 15M30 11c-9-7-19 1-15 10 3 6 5 11 4 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.55"/>
       <path d="M20 12c5-3 12-2 12 4l-.5 3.4L35 25l-3.2 1.1-.6 3c-.3 3.6-1.5 5.2-5.5 4l-3.1-1M23.5 19c2.7-1.3 3.5-.6 5 .2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
-    </svg><span>角色头雕</span><b>V6</b></div>
+    </svg><span>角色头雕</span><b>V6.2</b></div>
       <h2>微表情工作台</h2>
       <p>旋转头雕，近看耳廓、下颌和眉眼。拖动分界线，对照素模与写实皮肤。</p>
       <div class="enter">
@@ -861,12 +882,12 @@ body.comparing #stage{background:#222829}
       </div>
       <div class="quickTitle">影片预览</div>
       <nav class="watchList" aria-label="直接观看影片">
-        <a href="Head_High.mp4?v=2b89c56cab" data-film="俯视与双耳"><i></i>俯视与双耳<small>20 秒</small></a>
-        <a href="Head_Low.mp4?v=fd407c5ed5" data-film="仰视巡览"><i></i>仰视巡览<small>18 秒</small></a>
-        <a href="Head_Glance.mp4?v=10de3ed531" data-film="自然反应"><i></i>自然反应<small>9.6 秒</small></a>
-        <a href="Head_360.mp4?v=c644e32f9f" data-film="360° 环绕"><i></i>360° 环绕<small>24 秒</small></a>
-        <a href="Head_Expressions.mp4?v=2762e84383" data-film="动作示范"><i></i>动作示范<small>13.6 秒</small></a>
-        <a href="Micro_Study.mp4?v=cfe1fd5e5d" data-film="微表情分解"><i></i>微表情分解<small>35 秒</small></a>
+        <a href="Head_High.mp4?v=4102845791" data-film="俯视与双耳"><i></i>俯视与双耳<small>20 秒</small></a>
+        <a href="Head_Low.mp4?v=dd584ff5c8" data-film="仰视巡览"><i></i>仰视巡览<small>18 秒</small></a>
+        <a href="Head_Glance.mp4?v=61fc4417a5" data-film="自然反应"><i></i>自然反应<small>9.6 秒</small></a>
+        <a href="Head_360.mp4?v=1baa02dace" data-film="360° 环绕"><i></i>360° 环绕<small>24 秒</small></a>
+        <a href="Head_Expressions.mp4?v=fc8dc41d88" data-film="动作示范"><i></i>动作示范<small>13.6 秒</small></a>
+        <a href="Micro_Study.mp4?v=acdddb05f2" data-film="微表情分解"><i></i>微表情分解<small>35 秒</small></a>
       </nav>
     </section>
   </div>
@@ -878,7 +899,7 @@ body.comparing #stage{background:#222829}
 </dialog>
 <dialog id="folio" aria-labelledby="proofHead">
   <div class="proofTop">
-    <h2 id="proofHead">头雕对照 <span>V6</span></h2>
+    <h2 id="proofHead">头雕对照 <span>V6.2</span></h2>
     <div id="families" role="group" aria-label="查看内容">
       <button data-part="0">耳廓</button><button data-part="4">微距</button><button data-part="5">耳参考</button><button data-part="3">下颌</button><button data-part="1">眉眼</button><button data-part="2">俯视图</button>
     </div>
@@ -906,14 +927,14 @@ body.comparing #stage{background:#222829}
   <div class="panelhead"><h2 id="shareHeading">分享作品</h2><button id="shareClose" type="button" aria-label="关闭分享">×</button></div>
   <div class="shareInfo">
     <img id="shareQR" alt="微表情工作台访问二维码" width="129" height="129">
-    <div><h3>微表情工作台 <small>V6</small></h3>
+    <div><h3>微表情工作台 <small>V6.2</small></h3>
       <p>用手机扫码打开。接收者无需登录，也能播放影片和旋转头雕。</p></div>
   </div>
   <input id="shareLink" readonly aria-label="分享链接" value="https://monsterczs.github.io/elf-portrait-v3/" spellcheck="false">
-  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png?v=bb330a857f" download="微表情工作台-V6.png" target="_blank" rel="noopener">保存分享卡</a></div>
+  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png?v=9878527b53" download="微表情工作台-V6.2.png" target="_blank" rel="noopener">保存分享卡</a></div>
   <button id="sendLink" hidden>使用系统分享</button>
   <div id="copiedHint" role="status" aria-live="polite"></div>
 </dialog>
 
-<script src="viewer.js?v=ff838b178f" defer></script>
+<script src="viewer.js?v=6b3eb66d26" defer></script>
 </body></html>
