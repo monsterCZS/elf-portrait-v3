@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="color-scheme" content="dark">
 <title>微表情工作台 · 角色头雕 V3</title>
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#111719">
 <meta name="description" content="观察精灵角色的目光、眨眼与浅笑。自由旋转三维头雕，慢放查看七组细微动作。">
 <meta property="og:title" content="微表情工作台 · 角色头雕 V3">
@@ -355,6 +355,41 @@ body.collapsed #toast{left:50%}
   .watchList a{height:38px}
 }
 
+#shareSheet{color:var(--ink);background:#161e20;border-radius:16px;border:1px solid #394445;width:min(442px,94vw);min-width:0;max-width:94vw;padding:19px 23px 13px}
+#shareClose{font-size:24px;color:var(--quiet);padding:0;width:32px}
+#shareHeading{font:600 17px var(--face);margin:0}
+.shareInfo{display:flex;gap:20px;align-items:center;margin:15px 0 19px}
+#shareQR{width:129px;height:129px;border-radius:9px;image-rendering:pixelated;background:white;flex-shrink:0}
+.shareInfo h3{font-size:17px;margin:0 0 9px;font-weight:600}
+.shareInfo h3 small{color:var(--amber);font:13px var(--digits);margin-left:3px}
+.shareInfo p{margin:0;color:var(--quiet);font-size:14px;line-height:1.75}
+#shareLink{display:block;user-select:text;-webkit-user-select:text;border:1px solid #394446;color:#d4dcda;background:#0f1618;color-scheme:dark;width:100%;border-radius:8px;height:42px;padding:0 10px;font-size:13.5px}
+.linkActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+#savePoster,#sendLink{display:flex;align-items:center;justify-content:center;height:41px;background:#263235;color:#eeeae0;border-radius:8px;text-decoration:none}
+#copyLink{height:41px;font-weight:600}
+#sendLink{margin-top:9px;width:100%;background:none;color:var(--amber);border:1px solid #3a4448}
+#savePoster:hover,#sendLink:hover{background:#334043}
+#copiedHint{text-align:center;min-height:21px;font-size:12px;color:var(--jade);margin-top:9px}
+.faceCard .offerShare{display:flex;position:absolute;z-index:3;right:15px;top:15px;gap:7px;border-radius:30px;backdrop-filter:blur(11px);color:#fff;background:#0f1719ad;border:1px solid #ffffff26;font-size:14px}
+.faceCard .offerShare:hover{background:#1a2527}
+@media(max-width: 850px){
+  header .offerShare span{display:none}
+}
+@media(max-width: 520px){
+  header nav button.plain,header nav button.iconOnly{width:30px;padding:0}
+  header nav .ivory{padding:0 9px;gap:6px}
+  #shareSheet{padding:13px 16px 8px}
+  .shareInfo{gap:14px}.shareInfo h3{font-size:16px}
+  .shareInfo p{font-size:13px}
+}
+@media(max-width: 385px){
+  #shareQR{width:110px;height:110px}
+  header .identity .emblem{width:20px}
+  header .identity{gap:4px}
+  header nav #save{width:34px;padding:0}
+  header nav #save span,header nav #save i:last-child{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -369,6 +404,7 @@ body.collapsed #toast{left:50%}
   <nav>
     <button id="help" class="plain" title="操作说明" aria-label="操作说明"><i data-icon="question"></i><span>操作说明</span></button>
     <button id="films" class="plain" aria-haspopup="true" title="观看影片"><i data-icon="film"></i><span>影片</span><i data-icon="down"></i></button>
+    <button class="plain offerShare" title="分享作品" aria-label="分享作品" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.62l7.6-4.24M7.7 13.38l7.6 4.24"/></svg><span>分享</span></button>
     <button id="save" class="ivory" aria-haspopup="true" title="导出当前表情"><i data-icon="save"></i><span>导出</span><i data-icon="down"></i></button>
     <button id="sidebarToggle" class="plain iconOnly" title="显示或隐藏工具栏" aria-label="切换工具栏"><i data-icon="panel"></i></button>
   </nav>
@@ -504,7 +540,7 @@ body.collapsed #toast{left:50%}
 <div role="status" id="toast" hidden></div>
 <div id="boot">
   <div id="welcome">
-    <div class="faceCard">
+    <div class="faceCard"><button class="plain offerShare" title="分享作品" aria-label="分享作品" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.62l7.6-4.24M7.7 13.38l7.6 4.24"/></svg><span>分享</span></button>
       <img src="assets/portrait-a92c6f3822.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
       <a href="Head_Glance.mp4" class="watchCard" data-film="自然反应" aria-label="播放自然反应，9.6 秒">
         <span class="watchIcon" aria-hidden="true"></span><span>自然反应</span><small>9.6 秒</small>
@@ -537,6 +573,18 @@ body.collapsed #toast{left:50%}
   <video controls playsinline loop muted id="screening" preload="none"></video>
   <p id="watchError" hidden>影片加载失败。<a id="directWatch">打开影片文件</a></p>
 </dialog>
+<dialog id="shareSheet" aria-labelledby="shareHeading">
+  <div class="panelhead"><h2 id="shareHeading">分享作品</h2><button id="shareClose" type="button" aria-label="关闭分享">×</button></div>
+  <div class="shareInfo">
+    <img id="shareQR" alt="微表情工作台访问二维码" width="129" height="129">
+    <div><h3>微表情工作台 <small>V3</small></h3>
+      <p>用手机扫码打开。接收者无需登录，也能播放影片和旋转头雕。</p></div>
+  </div>
+  <input id="shareLink" readonly aria-label="分享链接" value="https://monsterczs.github.io/elf-portrait-v3/" spellcheck="false">
+  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png" download="微表情工作台-V3.png" target="_blank" rel="noopener">保存分享卡</a></div>
+  <button id="sendLink" hidden>使用系统分享</button>
+  <div id="copiedHint" role="status" aria-live="polite"></div>
+</dialog>
 
-<script src="viewer.js?v=74efaa2108" defer></script>
+<script src="viewer.js?v=38138a58b5" defer></script>
 </body></html>

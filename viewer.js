@@ -1311,3 +1311,30 @@ const poorLink=navigator.connection?.saveData || /(^|-)2g$|^3g$/i.test(navigator
 $('loadtext').textContent='首次加载约 '+(mobileVisit||navigator.deviceMemory<=4?'94':'106')+' MB，观看影片无需加载模型。';
 if(queryOptions.get('view')==='3d'||(!mobileVisit&&!poorLink&&queryOptions.get('view')!=='preview'))goOnline();
 
+{
+ const sheet=$('shareSheet'),field=$('shareLink'),link=field.value,hint=$('copiedHint'),systemShare=$('sendLink');
+ let resumeOnClose=false;
+ const mark=()=>{field.focus();field.select();field.setSelectionRange(0,link.length);};
+ for(const trigger of Q('.offerShare'))trigger.onclick=()=>{
+   if(playback.ready)closeMenus();
+   resumeOnClose=!!(playback.ready&&playback.run);
+   if(resumeOnClose)setRun(false);
+   if(!$('shareQR').hasAttribute('src'))$('shareQR').src='share/elf-portrait-qr.png';
+   hint.textContent='';sheet.showModal();
+ };
+ sheet.onclose=()=>{if(resumeOnClose&&playback.ready)setRun(true);};
+ sheet.onclick=e=>{if(e.target===sheet)sheet.close();};
+ sheet.addEventListener('keydown',e=>e.stopPropagation());
+ $('shareClose').onclick=()=>sheet.close();
+ field.onclick=mark;
+ $('copyLink').onclick=async()=>{
+   try{await navigator.clipboard.writeText(link);hint.textContent='链接已复制，可以直接粘贴发送。';}
+   catch{mark();hint.textContent='链接已选中，请长按或按 Ctrl + C 复制。';}
+ };
+ systemShare.hidden=typeof navigator.share!=='function';
+ systemShare.onclick=async()=>{
+   try{await navigator.share({title:'微表情工作台 · 角色头雕 V3',url:link});}
+   catch(e){if(e.name!=='AbortError')hint.textContent='可使用复制链接，或保存分享卡。';}
+ };
+}
+
