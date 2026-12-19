@@ -1064,6 +1064,14 @@ function leaveReference(){
  if(prior){applyCamera(prior.view);setOrbit(prior.spin);setRun(prior.run);highlighted(prior.id);}
  prior=null;request();
 }
+// Projected head silhouette measured in camera units at the four neutral
+// oblique views. Only apply the lateral correction needed by this viewport.
+// The bridge stays at its original magnification and eye-level detail views
+// remain independent of the full-head framing.
+const sideBounds={
+ aboveLeft:[-247,569],aboveRight:[-581,242],
+ underLeft:[-221,588],underRight:[-594,220]
+};
 function camera(){
  const v={...view},aspect=stageAspect();
  if(playback.compare>=cfg.refs.length)return v;
@@ -1084,24 +1092,35 @@ function camera(){
    else if(viewId==='aboveBrow')min=1.677;
    else if(viewId==='aboveCheek')min=1.195;
    else if(viewId.startsWith('above'))min=1.085;
+   const bounds=sideBounds[viewId];
+   if(bounds)min=Math.max(min,viewId.startsWith('under')?1.14:1.112);
    if(viewId)v.height*=Math.max(1,min/aspect);
+   if(bounds){
+     const [left,right]=bounds;
+     const edge=Math.max(0,v.height*aspect*.5-54);
+     const shift=clamp(0,Math.min(right-edge,(right+left)*.5),Math.max(left+edge,(right+left)*.5));
+     if(shift){
+       const offset=worldAt(view3(v.yaw,v.pitch,v.roll),[shift,0,0]);
+       v.center=v.center.map((n,i)=>n+offset[i]);
+     }
+   }
  }
  return v;
 }
 function zoomView(factor,x=stage.clientWidth/2,y=stage.clientHeight/2){
  if(playback.compare>=0)return;
- const h=camera().height,newH=clamp(h*factor,72,2800);
+ const lens=camera(),h=lens.height,newH=clamp(h*factor,72,2800);
  const rot=view3(view.yaw,view.pitch,view.roll);
  const unit=(h-newH)/stage.clientHeight;
  const delta=worldAt(rot,[(x-stage.clientWidth*.5)*unit,(y-stage.clientHeight*.5)*unit,0]);
- const center=view.center.map((v,i)=>v+delta[i]);
+ const center=lens.center.map((v,i)=>v+delta[i]);
  highlighted('');applyCamera({height:newH,center});
 }
 function pan(dx,dy){
  const rot=view3(view.yaw,view.pitch,view.roll);
- const h=camera().height;
+ const lens=camera(),h=lens.height;
  const delta=worldAt(rot,[-dx*h/stage.clientHeight,-dy*h/stage.clientHeight,0]);
- highlighted('');applyCamera({height:h,center:view.center.map((v,i)=>v+delta[i])});
+ highlighted('');applyCamera({height:h,center:lens.center.map((v,i)=>v+delta[i])});
 }
 function dragMove(){
  const active=new Map();
@@ -1124,9 +1143,9 @@ function dragMove(){
        pan(dx*.5,dy*.5);
    }else if((e.buttons&6)||e.shiftKey||e.ctrlKey)pan(dx,dy);
    else{
-       const h=camera().height,s=clamp(h*.000216,.065,.5);
+       const lens=camera(),h=lens.height,s=clamp(h*.000216,.065,.5);
        highlighted('');
-       applyCamera({height:h,yaw:fmtAngle(view.yaw-dx*s),pitch:clamp(view.pitch+dy*s,-79,79)});
+       applyCamera({height:h,center:lens.center,yaw:fmtAngle(view.yaw-dx*s),pitch:clamp(view.pitch+dy*s,-79,79)});
    }
    active.set(e.pointerId,[e.clientX,e.clientY]);
  };
