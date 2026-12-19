@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="color-scheme" content="dark">
-<title>微表情工作台 · 角色头雕 V5</title>
+<title>微表情工作台 · 角色头雕 V5.2</title>
 <link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
 <meta name="theme-color" content="#111719">
-<meta name="description" content="旋转精灵头雕，对照耳廓修复和三组俯视参考图，慢放查看七组细微动作。">
-<meta property="og:title" content="微表情工作台 · 角色头雕 V5">
-<meta property="og:description" content="拖动滑块比较耳廓与眉眼的变化，旋转观察正俯视与左右斜俯视。">
+<meta name="description" content="旋转精灵头雕，对照下颌、耳廓和俯视参考图，慢放查看七组细微动作。">
+<meta property="og:title" content="微表情工作台 · 角色头雕 V5.2">
+<meta property="og:description" content="拖动滑块比较下颌贴图与耳廓的变化，旋转观察正俯视与左右斜俯视。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://monsterczs.github.io/elf-portrait-v3/assets/portrait-d68562ecde.jpg">
+<meta property="og:image" content="https://monsterczs.github.io/elf-portrait-v3/assets/portrait-b6bdec7ea9.jpg">
 <meta property="og:url" content="https://monsterczs.github.io/elf-portrait-v3/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/portrait-d68562ecde.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/portrait-b6bdec7ea9.jpg" as="image" fetchpriority="high">
 <style>:root{
  --paper:#111719;--drawer:#171e20;--veil:#20282b;--soft:#303a3c;--line:#30393b;--ghost:#91a0a1;--quiet:#b1bdbb;--ink:#f0f0e9;--amber:#efb986;--jade:#87d5c9;--light:#f3e5d1;
  --face:"Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;
@@ -318,8 +318,8 @@ body.collapsed #toast{left:50%}
 #split.paired #source,#split.paired #pairAfter{width:var(--picW)!important;height:var(--picH)!important;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);object-fit:cover;object-position:var(--pairCenter)}
 #cropPair{position:absolute;bottom:var(--gap);left:var(--gap)}
 #split:not(.paired) #handle div{top:81%}
-#revisionPairs{grid-template-columns:repeat(2,minmax(0,1fr))}
-#revisionPairs img{aspect-ratio:1472 / 778}
+#jawPairs,#revisionPairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+#jawPairs img,#revisionPairs img{aspect-ratio:1472 / 778}
 .pairVersion{color:var(--amber);font:14px var(--digits)}
 
 body.comparing #stage{background:#222829}
@@ -388,6 +388,25 @@ body.comparing #stage{background:#222829}
   #stage .stageCtrl button{width:27px}
 }
 
+
+/* Leave room for eight camera presets plus the adjacent zoom controls. */
+@container viewport (max-width:705px){
+  .focusbar{gap:0;padding:3px}
+  .focusbar button{padding-inline:8px}
+}
+@container viewport (max-width:554px){
+  .focusbar button{padding-inline:6px}
+}
+@container viewport (max-width:463px){
+  .zoomBox #zoom{display:none}
+  .focusbar button{padding-inline:5px}
+}
+@container viewport (max-width:383px){
+  .focusbar button{padding-inline:3px}
+}
+@container viewport (max-width:341px){
+  .focusbar button{padding-inline:2px}
+}
 
 #boot{background:radial-gradient(ellipse at 29% 40%,#242c2e,#101719 62%,#0d1315);overflow:auto;display:block;padding:max(4vh,26px) 5vw}
 #welcome{min-height:100%;margin:auto;display:grid;align-content:center;align-items:center;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6.5vw,90px);width:min(970px,100%)}
@@ -569,7 +588,7 @@ body.comparing #stage{background:#222829}
       <path d="M25 5C15-1 3 7 4 19c1 9 7 13 5 18M27 8C16 2 6 13 10 22c2 4 5 9 4 15M30 11c-9-7-19 1-15 10 3 6 5 11 4 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.55"/>
       <path d="M20 12c5-3 12-2 12 4l-.5 3.4L35 25l-3.2 1.1-.6 3c-.3 3.6-1.5 5.2-5.5 4l-3.1-1M23.5 19c2.7-1.3 3.5-.6 5 .2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
     </svg>
-    <h1>微表情工作台</h1><span class="ver">V5</span>
+    <h1>微表情工作台</h1><span class="ver">V5.2</span>
   </div>
   <nav>
     <button id="help" class="plain" title="操作说明" aria-label="操作说明"><i data-icon="question"></i><span>操作说明</span></button>
@@ -617,9 +636,16 @@ body.comparing #stage{background:#222829}
        <button data-view="face">面部</button>
        <button data-view="eye">眼周</button>
        <button data-view="mouth">唇部</button>
+       <button data-view="jaw" aria-expanded="false" aria-controls="jawAngles" title="下颌近景 · J">下颌</button>
        <button data-view="ear" aria-expanded="false" aria-controls="earAngles" title="耳廓近景 · E">耳廓</button>
        <button data-view="above" aria-expanded="false" aria-controls="aboveAngles" title="俯视 · H">俯视</button>
        <button data-view="under" aria-expanded="false" aria-controls="underAngles" title="仰视 · U">仰视</button>
+     </div>
+     <div id="jawAngles" class="tools viewAngles" hidden role="group" aria-label="下颌角度">
+       <button data-view="jaw" title="角色右侧下颌角">右侧</button>
+       <button data-view="jawLeft" title="角色左侧下颌角">左侧</button>
+       <button data-view="jawOblique" title="斜下方观察下颌缘">斜仰</button>
+       <button data-view="jawBase" title="观察颏下和颈部">颏下</button>
      </div>
      <div id="earAngles" class="tools viewAngles" hidden role="group" aria-label="角色耳廓近景">
        <button data-view="ear" title="角色右耳和上耳轮">右耳</button>
@@ -699,10 +725,13 @@ body.comparing #stage{background:#222829}
      <div id="sliders"></div>
    </div>
    <div class="body" id="compare" role="tabpanel" hidden>
-     <div class="panelhead"><h2>俯视参考</h2><button id="expandProof" class="link" aria-haspopup="dialog">大图与分享　↗</button></div>
+     <div class="panelhead"><h2>下颌贴图</h2><button id="expandProof" class="link" aria-haspopup="dialog">大图与分享　↗</button></div>
+     <p class="helptext">拖动分隔线对照同一角度。切到「下颌底色」可单独检查皮肤上的明暗。</p>
+     <div class="gallery" id="jawPairs"></div>
+     <div class="panelhead"><h2>俯视参考</h2><span class="pairVersion">V5.2</span></div>
      <p class="helptext">选择角度，拖动分隔线对照生成参考与静息模型。左右按鼻尖在画面中的朝向标记。</p>
      <div class="gallery" id="highCameras"></div>
-     <div class="panelhead"><h2>耳廓与面部</h2><span class="pairVersion">V4　/　V5</span></div>
+     <div class="panelhead"><h2>耳廓与面部</h2><span class="pairVersion">V4　/　V5.2</span></div>
      <p class="helptext">两版使用相同镜头和灯位。「耳廓底色」关闭光影，只比较贴图。</p>
      <div class="gallery" id="revisionPairs"></div>
      <div class="panelhead"><h2>仰视参考</h2></div>
@@ -735,7 +764,7 @@ body.comparing #stage{background:#222829}
 <template id="manual">
   <div class="instructions">
     <div><h3>观察动作</h3><p>拖动头部旋转，滚轮缩放。右键拖动或按住 Shift 平移，双击回正。触屏支持双指缩放、平移。</p></div>
-    <div><h3>检查耳廓与骨面</h3><p>按 E 切换两侧耳廓和耳背，按 6 查看无光照的底色。按 H 或 U 切换俯视与仰视角度。在「对照」里拖动分隔线，比较两版模型或生成参考。</p></div>
+    <div><h3>检查下颌与耳廓</h3><p>按 J 切换下颌角度。按 1、4、6 依次查看写实、素模、底色。按 E 切换两侧耳廓和耳背，按 6 查看无光照的底色。按 H 或 U 切换俯视与仰视角度。在「对照」里拖动分隔线，比较两版模型或生成参考。</p></div>
     <div><h3>连续表演</h3><p>「自然反应」里，视线先移动，转头、呼吸和微笑随后跟上。「动作示范」便于逐项检查。点击任一名称可从头重播。</p></div>
     <div><h3>分段慢放</h3><p>选取动作后，头颈会保持稳定，短动作按 1/8 速度循环。点击下方的片段循环按钮可返回完整表演。</p></div>
     <div><h3>肌肉和位移</h3><p>暖色显示控制量较高的肌纤维方向。位移根据静息位置和当前顶点位置计算，排除了头颈整体动作。毫米值采用 225 毫米头高的设定比例。</p></div>
@@ -747,8 +776,8 @@ body.comparing #stage{background:#222829}
 <div id="boot">
   <div id="welcome">
     <div class="faceCard"><button class="plain offerShare" title="分享作品" aria-label="分享作品" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.7 10.62l7.6-4.24M7.7 13.38l7.6 4.24"/></svg><span>分享</span></button>
-      <img src="assets/portrait-d68562ecde.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
-      <a href="Head_High.mp4?v=88e4a2b868" class="watchCard" data-film="俯视与双耳" aria-label="播放俯视与双耳，20 秒">
+      <img src="assets/portrait-b6bdec7ea9.jpg" fetchpriority="high" alt="三维精灵头雕的正面肖像" decoding="async">
+      <a href="Head_High.mp4?v=682b2a3fb2" class="watchCard" data-film="俯视与双耳" aria-label="播放俯视与双耳，20 秒">
         <span class="watchIcon" aria-hidden="true"></span><span>俯视与双耳</span><small>20 秒</small>
       </a>
     </div>
@@ -756,23 +785,23 @@ body.comparing #stage{background:#222829}
       <div class="visitBrand"><svg class="emblem" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <path d="M25 5C15-1 3 7 4 19c1 9 7 13 5 18M27 8C16 2 6 13 10 22c2 4 5 9 4 15M30 11c-9-7-19 1-15 10 3 6 5 11 4 16" stroke="currentColor" stroke-linecap="round" stroke-width="1.55"/>
       <path d="M20 12c5-3 12-2 12 4l-.5 3.4L35 25l-3.2 1.1-.6 3c-.3 3.6-1.5 5.2-5.5 4l-3.1-1M23.5 19c2.7-1.3 3.5-.6 5 .2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"/>
-    </svg><span>角色头雕</span><b>V5</b></div>
+    </svg><span>角色头雕</span><b>V5.2</b></div>
       <h2>微表情工作台</h2>
-      <p>从双耳转至眉眼，俯看鼻梁与颧骨的轮廓。拖动分界线，对照两版头雕。</p>
+      <p>转动头雕，近看下颌、耳廓和眉眼。拖动分界线，对照修复前后的细节。</p>
       <div class="enter">
         <button class="enterBtn" id="begin3D">进入三维工作台 <span aria-hidden="true">→</span></button>
-        <button id="openProof" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 1v22M5 12h4m-2-2-2 2 2 2m12-2h-4m2-2 2 2-2 2"/></svg>看耳廓与俯视对照图</button>
+        <button id="openProof" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 1v22M5 12h4m-2-2-2 2 2 2m12-2h-4m2-2 2 2-2 2"/></svg>查看修复对照图</button>
         <div class="loading" id="networkLine" hidden><div id="loadbar"></div></div>
         <div id="loadtext" role="status">正在准备预览…</div>
         <div id="fallback" hidden><button id="reload3D">重新加载三维场景</button></div>
       </div>
       <div class="quickTitle">影片预览</div>
       <nav class="watchList" aria-label="直接观看影片">
-        <a href="Head_Low.mp4?v=ce53a27f69" data-film="仰视巡览"><i></i>仰视巡览<small>18 秒</small></a>
-        <a href="Head_Glance.mp4?v=9b1d12ed8c" data-film="自然反应"><i></i>自然反应<small>9.6 秒</small></a>
-        <a href="Head_360.mp4?v=e2979e163d" data-film="360° 环绕"><i></i>360° 环绕<small>24 秒</small></a>
-        <a href="Head_Expressions.mp4?v=3909c1ffb0" data-film="动作示范"><i></i>动作示范<small>13.6 秒</small></a>
-        <a href="Micro_Study.mp4?v=eee819c978" data-film="微表情分解"><i></i>微表情分解<small>35 秒</small></a>
+        <a href="Head_Low.mp4?v=754adea19f" data-film="仰视巡览"><i></i>仰视巡览<small>18 秒</small></a>
+        <a href="Head_Glance.mp4?v=643a68c6d0" data-film="自然反应"><i></i>自然反应<small>9.6 秒</small></a>
+        <a href="Head_360.mp4?v=7ead18d40a" data-film="360° 环绕"><i></i>360° 环绕<small>24 秒</small></a>
+        <a href="Head_Expressions.mp4?v=40b72f0bf7" data-film="动作示范"><i></i>动作示范<small>13.6 秒</small></a>
+        <a href="Micro_Study.mp4?v=76ebb300c0" data-film="微表情分解"><i></i>微表情分解<small>35 秒</small></a>
       </nav>
     </section>
   </div>
@@ -784,9 +813,9 @@ body.comparing #stage{background:#222829}
 </dialog>
 <dialog id="folio" aria-labelledby="proofHead">
   <div class="proofTop">
-    <h2 id="proofHead">头雕对照 <span>V5</span></h2>
+    <h2 id="proofHead">头雕对照 <span>V5.2</span></h2>
     <div id="families" role="group" aria-label="查看内容">
-      <button data-part="0">耳廓修复</button><button data-part="1">俯视造型</button><button data-part="2">生成参考</button>
+      <button data-part="3">下颌</button><button data-part="0">耳廓</button><button data-part="1">俯视</button><button data-part="2">生成参考</button>
     </div>
     <button type="button" id="shutProof" aria-label="关闭对照" autofocus>×</button>
   </div>
@@ -812,14 +841,14 @@ body.comparing #stage{background:#222829}
   <div class="panelhead"><h2 id="shareHeading">分享作品</h2><button id="shareClose" type="button" aria-label="关闭分享">×</button></div>
   <div class="shareInfo">
     <img id="shareQR" alt="微表情工作台访问二维码" width="129" height="129">
-    <div><h3>微表情工作台 <small>V5</small></h3>
+    <div><h3>微表情工作台 <small>V5.2</small></h3>
       <p>用手机扫码打开。接收者无需登录，也能播放影片和旋转头雕。</p></div>
   </div>
   <input id="shareLink" readonly aria-label="分享链接" value="https://monsterczs.github.io/elf-portrait-v3/" spellcheck="false">
-  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png?v=373f29b8e3" download="微表情工作台-V5.png" target="_blank" rel="noopener">保存分享卡</a></div>
+  <div class="linkActions"><button id="copyLink" class="ivory">复制链接</button><a id="savePoster" href="share/elf-portrait-share.png?v=b176002ebe" download="微表情工作台-V5.2.png" target="_blank" rel="noopener">保存分享卡</a></div>
   <button id="sendLink" hidden>使用系统分享</button>
   <div id="copiedHint" role="status" aria-live="polite"></div>
 </dialog>
 
-<script src="viewer.js?v=7dd9d0334f" defer></script>
+<script src="viewer.js?v=3fe4454743" defer></script>
 </body></html>
